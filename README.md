@@ -2,125 +2,105 @@
   <img src="web/public/logo.svg" width="96" alt="infinite-canvas logo">
 </p>
 
-<h1 align="center">无限画布 (infinite-canvas)</h1>
+<h1 align="center">无限画布 - DZTV 修改版 (infinite-canvas Agnes)</h1>
 
 <p align="center">
-  <a href="https://linux.do/"><img src="https://img.shields.io/badge/Linux.do-Community-2b6de8?style=flat-square" alt="Linux.do"></a>
-  <a href="https://render.com/deploy?repo=https://github.com/basketikun/infinite-canvas"><img src="https://img.shields.io/badge/Render-Deploy-46e3b7?style=flat-square&logo=render&logoColor=111111" alt="Deploy to Render"></a>
-  <a href="https://github.com/basketikun/infinite-canvas"><img src="https://img.shields.io/github/stars/basketikun/infinite-canvas?style=flat-square&logo=github" alt="GitHub stars"></a>
-  <a href="https://github.com/basketikun/infinite-canvas/tags"><img src="https://img.shields.io/github/v/tag/basketikun/infinite-canvas?style=flat-square&label=version" alt="Version"></a>
+  基于 <a href="https://github.com/basketikun/infinite-canvas">basketikun/infinite-canvas</a> v0.9.0 适配 <a href="https://agnes-ai.com">Agnes AI</a> 视频/图片生成接口的修改版
+</p>
+
+<p align="center">
+  <a href="https://github.com/cacat96/infinite-canvas-Agnes"><img src="https://img.shields.io/github/stars/cacat96/infinite-canvas-Agnes?style=flat-square&logo=github" alt="GitHub stars"></a>
+  <a href="https://github.com/cacat96/infinite-canvas-Agnes/actions"><img src="https://img.shields.io/github/actions/workflow/status/cacat96/infinite-canvas-Agnes/deploy-pages.yml?style=flat-square&logo=githubactions&logoColor=white&label=deploy" alt="Build"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-f97316?style=flat-square" alt="License"></a>
-  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite"></a>
-  <a href="https://reactrouter.com/"><img src="https://img.shields.io/badge/React_Router-7-ca4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router"></a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/50077?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-50077" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50077/daily?language=TypeScript" alt="basketikun%2Finfinite-canvas | Trendshift" width="250" height="55"></a>
-</p>
+> [!NOTE]
+> 本仓库是 [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas) 的修改版，基于上游 **v0.9.0**，在保留原有功能的基础上适配了 **Agnes AI** 的图片和视频生成接口。所有版权与原作者信息保留在代码中。
 
-<p align="center">
-  <a href="docs/content/docs/overview/quick-start.mdx">快速开始</a> · <a href="docs/content/docs/overview/features.mdx">功能介绍</a> · <a href="docs/content/docs/overview/render.mdx">Render 部署</a> · <a href="docs/content/docs/overview/docker.mdx">Docker 部署</a> · <a href="docs/content/docs/canvas/canvas-node-manual.mdx">画布节点操作手册</a> · <a href="docs/content/docs/canvas/canvas-shortcuts.mdx">画布快捷键</a> · <a href="CLA.md">贡献者协议</a> · <a href="SECURITY.md">漏洞提交</a> · <a href="docs/content/docs/progress/todo.mdx">待办事项</a> · <a href="canvas-agent/README.md">本地 Canvas Agent</a> · <a href="plugins/infinite-canvas">Codex app 插件</a>
-</p>
+## 与上游的差异
 
-无限画布是一款面向图片创作的开源工作台。它把画布编排、AI 图片生成、参考图编辑、对话助手、提示词库和素材沉淀放在同一个界面里，适合用来探索视觉方案并连续迭代图片结果。
+相对于上游 v0.9.0，本仓库做了以下针对性修改：
 
-> [!CAUTION]
-> 项目目前处于开发阶段，不保证历史数据兼容。各种本地存储格式都可能直接调整，欢迎关注后续更新，当前更适合个人/本地部署，不建议直接公网多人共用。
->
-> 如果你需要稳定维护自己的分支，建议自行 fork 后独立开发。二次开发与 PR 请保留原作者信息和前端页面标识。
+### 1. Agnes AI 接口适配
 
-## 核心功能
+新增 `isAgnesBaseUrl()` 工具函数（[use-config-store.ts](web/src/stores/use-config-store.ts)），当渠道的 `baseUrl` 包含 `agnes` 时自动走 Agnes AI 适配分支。
 
-- 无限画布：多画布项目、节点拖拽缩放、连线、小地图、撤销重做、导入导出。
-- AI 创作：浏览器前台直连你配置的 OpenAI 兼容接口，支持文生图、图生图、参考图编辑、文本问答、音频和视频生成。
-- 画布助手：围绕选中节点和上游节点对话、生图，并把结果插回画布。
-- 本地 Agent：通过本机 Canvas Agent 连接 Codex / Claude Code，让 Agent 通过 MCP 操作当前画布；
-- Codex App 插件：提供 Codex app 插件，安装后会自动注册 MCP 并尝试拉起本地 Agent。
-- 插件系统：支持通过 URL 动态安装 / 启用 / 更新 / 卸载远程节点插件，并提供 TypeScript SDK 自行开发画布节点插件。
-- 自定义接口调用：可自定义生图 / 视频接口的调用方式，灵活适配各类中转站与自建服务。
-- 提示词库：浏览器前端直连多个 GitHub 开源项目，并缓存到 IndexedDB。
+**图片生成**（[image.ts](web/src/services/api/image.ts)）
+- 通过 `/images/generations` 端点调用 Agnes AI，替代上游 OpenAI 兼容的 `/images/generations`。
+- **图生图参考图** 放在 `extra_body.image` 字段（base64 数组），而非 `image` 字段，并自动压缩到 1024px 边长以内。
+- 文生图、图生图、参考图编辑、插件调用全部走适配分支。
+- **图片反推（Image Question）** 改用 `/chat/completions` 端点（Agnes 不支持 OpenAI 的 `/responses`）。
+- 503 服务繁忙自动指数退避重试。
 
-完整功能说明见 [功能介绍](docs/content/docs/overview/features.mdx)。
+**视频生成**（[video.ts](web/src/services/api/video.ts)）
+- 通过 `POST /videos` 创建任务，通过 `GET /agnesapi?video_id={id}` 轮询状态。
+- **帧数规则** 严格遵循 `8n + 1`（如 6 秒 → 24fps × 6s = 144 帧 → 取最近的 8n+1）。
+- **分辨率** 根据 `size`（横/竖/方）和 `vquality`（如 720）自动计算 `width/height`。
+- 限流（429）和 503 自动指数退避重试。
 
-如果你在为担心没有合适的生图API来发愁，可以查看该免费生图项目：[chatgpt2api](https://github.com/basketikun/chatgpt2api)
+### 2. Vite 开发代理
+
+[vite.config.ts](web/vite.config.ts) 新增了三个开发代理，解决 CORS 问题：
+
+| 路径 | 目标 | 用途 |
+| --- | --- | --- |
+| `/api/ai` | `https://apihub.agnes-ai.com` | API 网关代理 |
+| `/api/image-proxy` | `https://platform-outputs.agnes-ai.space` | 图片直链代理 |
+| `/api/proxy` | `https://platform-outputs.agnes-ai.space` | 通用资源代理 |
+
+> ⚠️ 注意：GitHub Pages 静态托管下代理不生效，生产环境部署需另行处理 CORS。
+
+### 3. 图片存储代理回退
+
+[image-storage.ts](web/src/services/image-storage.ts) 中获取外链图片时，新增三级回退策略：CORS 直连 → `/api/image-proxy` 代理 → `/api/proxy?url=` 通用代理。
+
+### 4. GitHub Pages 部署
+
+新增 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)：
+- 推送到 `main` 分支自动触发构建。
+- 使用 `VITE_BASE=/infinite-canvas-Agnes/` 编译，适配仓库子路径。
+- [router.tsx](web/src/router.tsx) 改为 `createHashRouter` + `basename`，避免刷新页面 404。
+- 开发端口固定为 **3005**。
+
+### 5. 品牌标识
+
+顶部导航 Logo 文字从「无限画布」改为「**无限画布-DZTV修改版**」。
 
 ## 快速开始
-
-AI API Key、Base URL、画布、素材和生成记录默认保存在浏览器本地。
 
 ### 本地开发
 
 ```bash
-git clone git@github.com:basketikun/infinite-canvas.git
-cd infinite-canvas
+git clone https://github.com/cacat96/infinite-canvas-Agnes.git
+cd infinite-canvas-Agnes
 cd web
-bun install
-bun run dev
+npm install --legacy-peer-deps
+npm run dev
 ```
 
-### Docker 运行
+打开 http://localhost:3005 ，进入右上角「配置」：
 
-```bash
-git clone git@github.com:basketikun/infinite-canvas.git
-cd infinite-canvas
-docker compose up -d
-```
+1. 新建一个渠道，`Base URL` 填写 Agnes AI 网关，例如：`https://apihub.agnes-ai.com/v1`
+2. 填入 `API Key`
+3. 在模型下拉框中按需添加模型：
+   - 图片模型（如 `agnes-image-2.0-flash`）
+   - 视频模型（如 `agnes-video-1.0`）
 
-运行后默认端口3000，可访问 `http://localhost:3000`。
+> 只要 `Base URL` 包含 `agnes`，代码会自动启用 Agnes AI 适配分支（`extra_body.image` 图生图、8n+1 帧视频、任务轮询等）。
 
-首次打开后进入右上角配置，填入自己的 OpenAI 兼容 `Base URL` 和 `API Key`。
+### 部署到 GitHub Pages
 
-如果默认的OpenAI接口调用方式与您的API不同，可自定义生图/视频脚本调用。
+1. Fork 本仓库。
+2. 进入仓库 **Settings → Pages → Build and deployment**，Source 选择 **GitHub Actions**。
+3. 后续每次推送到 `main` 分支都会自动构建并部署到 `https://<你的用户名>.github.io/infinite-canvas-Agnes/`。
 
-## 效果展示
+> 由于 GitHub Pages 是纯静态托管，`vite.config.ts` 中配置的 dev 代理不会生效。若要让页面里直接调用 Agnes AI，请确保你的浏览器能直接访问 Agnes API，或在生产环境加上自己的 CORS 反向代理。
 
-<table width="100%">
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/TDFvGWDT/image.png" alt="image" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/zVwJq3YS/image.png" alt="image" border="0"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/PvY3qhhK/image.png" alt="image" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/7D04LwN/image.png" alt="image" border="0"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/bj30FtS5/5.png" alt="5" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/hxRvjw51/image.png" alt="image" border="0"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/jkWsF8q1/image.png" alt="image" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/XrnfXHx7/image.png" alt="image" border="0"></td>
-  </tr>
-</table>
+## 致谢
 
-## 联系方式
-
-项目定制二次开发需求 / 生图 API 需求可联系。
-
-邮箱：1844025705@qq.com · QQ：1844025705
-
-## 赞助支持
-
-本项目长期开放广告赞助合作，欢迎品牌 / 产品投放，你的支持是持续更新的动力！
-
-有广告赞助意向请通过上方联系方式沟通。
-
-## 社区支持
-
-学 AI，上 L 站：[LinuxDO](https://linux.do/)
-
-点击链接加入群聊【AI开源交流】：https://qm.qq.com/q/DFnKzZ807u
+- [basketikun/infinite-canvas](https://github.com/basketikun/infinite-canvas) - 原项目，本仓库所有核心功能均来自上游。
+- [Agnes AI](https://agnes-ai.com) - 提供图片/视频生成 API。
 
 ## 开源协议
 
-本项目使用 GNU Affero General Public License v3.0，见 [LICENSE](LICENSE)。
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=basketikun%2Finfinite-canvas&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=basketikun/infinite-canvas&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=basketikun/infinite-canvas&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=basketikun/infinite-canvas&type=date&legend=top-left" />
- </picture>
-</a>
+本项目沿用上游的 GNU Affero General Public License v3.0，见 [LICENSE](LICENSE)。
